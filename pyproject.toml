@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cyberwatch"
+version = "0.1.0"
+description = "Desktop aggregator for cybersecurity news, CVEs and threat intelligence"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "ctranslate2>=4.5",
+    "feedparser>=6.0.11",
+    "httpx[http2]>=0.27",
+    "keyring>=25",
+    "lingua-language-detector>=2.1",
+    "platformdirs>=4.2",
+    "rapidfuzz>=3.9",
+    "pyqtgraph>=0.13.7",
+    "PySide6-Essentials>=6.8",
+    "PyYAML>=6.0",
+    "selectolax>=0.3.21",
+    "sentencepiece>=0.2.1",
+    "sumy>=0.11",
+    "trafilatura>=2.0",
+    "tzdata>=2024.1; sys_platform == 'win32'",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+package = ["pyinstaller>=6.11"]
+
+[project.scripts]
+cyberwatch = "cyberwatch.cli:main"
+
+[project.gui-scripts]
+cyberwatch-gui = "cyberwatch.app:main"
+
+[tool.setuptools.packages.find]
+include = ["cyberwatch*"]
+
+[tool.setuptools.package-data]
+cyberwatch = ["config/*.yaml", "ui/*.qss", "ui/*.svg"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = ["ignore:SOCKS support"]

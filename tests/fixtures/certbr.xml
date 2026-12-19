@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+
+  <channel>
+    <title>Novidades do CERT.br</title>
+    <link>https://cert.br/</link>
+    <description>Centro de Estudos, Resposta e Tratamento de Incidentes de Segurança no Brasil</description>
+    <language>pt-br</language>
+    <copyright>CC BY-NC-ND 4.0</copyright>
+    <atom:link href="https://cert.br/rss/certbr-rss.xml" rel="self" type="application/rss+xml" />
+
+    <!-- begin items -->
+
+    <item>
+      <title>Cursos: Agenda 2027 e Regras do Processo Seletivo</title>
+      <link>https://cursos.cert.br/</link>
+      <guid isPermaLink="false">462c0cdd-a9ae-4967-9308-93d36e3415cd</guid>
+      <author>cert@cert.br (CERT.br)</author>
+      <pubDate>Thu, 05 Nov 2026 11:20:00 +0000</pubDate>
+
+      <description>
+      <![CDATA[
+
+<p>
+<a href="https://cursos.cert.br/">Anunciadas as datas das turmas
+para o ano de 2027</a>.
+</p>
+
+<ul>
+
+<li><a href="https://cursos.cert.br/criterio-aceite/">Confira as
+regras do processo seletivo e os critérios de aceite</a>.  </li>
+
+<li><a href="https://cursos.cert.br/inscricao/">Inscrições
+estarão abertas de 06 a 12 de janeiro de 2027</a>.
+</li>
+
+</ul>
+
+      ]]>
+      </description>
+
+    </item>
+<item>
+      <title>Fascículo da Cartilha de Segurança para Internet sobre IA</title>
+      <link>https://cartilha.cert.br/fasciculos/#ia</link>
+      <guid isPermaLink="false">71042d46-f79b-46a9-a7f9-729cf98b4dad</guid>
+      <author>cert@cert.br (CERT.br)</author>
+      <pubDate>Thu, 24 Sep 2026 16:30:00 +0000</pubDate>
+
+      <description>
+      <![CDATA[
+
+      <p>
+      <strong>
+      Novo Fascículo da Cartilha de Segurança para Internet
+      </strong>
+      </p>
+
+      <ul>
+
+      <li> <a href="https://cartilha.cert.br/fasciculos/#ia">Fascículo
+      Inteligência Artificial</a><br>
+
+      IA É ASSISTENTE. O RESPONSÁVEL É VOCÊ!<br>
+
+      A IA já faz parte do dia a dia, mas os resultados podem conter
+      erros, expor dados ou ser usados para golpes.<br>
+
+      O Fascículo Inteligência Artificial dá dicas para tirar proveito
+      das ferramentas de IA de forma segura e responsável.
+
+      </li>
+
+      </ul>
+
+      ]]>
+      </description>
+
+    </item>
+<item>
+      <title>Inscrições Abertas: Fórum de CSIRTs e Workshop MISP 2026</title>
+      <link>https://forum.cert.br/#inscricao</link>
+      <guid isPermaLink="false">91c0205e-8b04-4981-8498-35099bad20f8</guid>
+      <author>cert@cert.br (CERT.br)</author>
+      <pubDate>Mon, 29 Jun 2026 17:15:00 +0000</pubDate>
+
+      <description>
+      <![CDATA[
+
+               <p>
+               <a href="https://forum.cert.br/#inscricao"><strong>Inscrições Abertas</strong></a>
+               para o 14º Fórum Brasileiro de CSIRTs e para o 7º Workshop MISP.
+               </p>
+
+          <p>
+            <strong>Cada evento tem sua própria inscrição</strong>, e é necessário ter
+            conta no <a href="https://cursoseventos.nic.br/">Portal de
+            Cursos e Eventos</a> do NIC.br.
+          </p>
+
+          <ul>
+          <li>Inscrição no Fórum de CSIRTs<br>
+            <a href="https://cursoseventos.nic.br/evento/inscrever/csirts2026/">https://cursoseventos.nic.br/evento/inscrever/csirts2026/</a></li>
+          <li>Inscrição <i>Workshop</i> MISP<br>
+            <a href="https://cursoseventos.nic.br/evento/inscrever/misp2026/">https://cursoseventos.nic.br/evento/inscrever/misp2026/</a></li>
+          </ul>
+          <p>
+            As inscrições serão <strong>encerradas</strong>
+            dia <strong>20 de julho ou</strong> quando o evento
+            atingir a <strong>lotação máxima</strong> – o que
+            ocorrer primeiro.
+          </p>
+          <p>
+            <strong>O evento é gratuito.</strong>
+          </p>
+
+      ]]>
+      </description>
+
+    </item>
+    <!-- end items -->
+
+  </channel>
+</rss>

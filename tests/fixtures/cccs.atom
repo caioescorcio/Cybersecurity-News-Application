@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><id>https://cyber.gc.ca/api/cccs/atom/v1/get?feed=alerts_advisories&amp;lang=en</id><link rel="self" href="https://cyber.gc.ca/api/cccs/atom/v1/get?feed=alerts_advisories&amp;lang=en"/><title>Alerts and advisories</title><updated>2026-12-18T20:34:47Z</updated><entry><id>https://cyber.gc.ca/en/alerts-advisories/mitel-security-advisory-av26-1227</id><link rel="alternate" href="https://cyber.gc.ca/en/alerts-advisories/mitel-security-advisory-av26-1227"/><title><![CDATA[Mitel security advisory (AV26-1227) – Update 2]]></title><updated>2026-12-18T20:34:47Z</updated><summary><![CDATA[]]></summary><content><![CDATA[<article data-history-node-id="8587" lang="en" class="cccs-threats full clearfix">
+
+  
+    
+
+  
+  <div class="content">
+      <div class="layout layout--onecol">
+    <div  class="layout__region layout__region--content">
+      
+<div data-block-plugin-id="extra_field_block:node:cccs_threats:links" class="block block-layout-builder block-extra-field-blocknodecccs-threatslinks clearfix">
+  
+    
+
+      
+  </div>
+
+<div data-block-plugin-id="field_block:node:cccs_threats:body" class="block block-layout-builder block-field-blocknodecccs-threatsbody clearfix">
+  
+    
+
+      
+            <div class="field field--name-body field--type-text-with-summary field--label-hidden field--item"><p><strong>Serial Number: </strong>AV26-1227<br>
+<strong>Date: </strong>December 3, 2026<br>
+<strong>Updated:</strong> December 18, 2026</p>
+
+<p>As of December 2, 2026, Mitel is affected by a vulnerability in the following products:</p>
+
+<ul>
+	<li>MiCollab
+	<ul>
+		<li>Prior to or equal to 10.3 (10.3.0.18)</li>
+	</ul>
+	</li>
+	<li>MiVoice Business Solution Virtual Instance (MiVB SVI)
+	<ul>
+		<li>Prior to or equal to R2.1.0.9-2</li>
+	</ul>
+	</li>
+</ul>
+
+<p>Mitel indicates that vulnerabilities affecting Mitel MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI) are being exploited in the wild.</p>
+
+<h2 class="h3">Update 1</h2>
+
+<p>As of December 17, 2026, Mitel is affected by vulnerabilities in the following products:</p>
+
+<h2 class="h3">Update 2</h2>
+
+<p>On December 18, 2026, Cybersecurity and Infrastructure Security Agency (CISA) added CVE-2026-146888, CVE-2026-146879, CVE-2026-146868, CVE-2026-146859, CVE-2026-146857, CVE-2026-155117, CVE-2026-155111 and CVE-2026-155112 to their Known Exploited Vulnerabilities (KEV) Catalog.</p>
+
+<ul>
+	<li>MiCollab
+	<ul>
+		<li>Prior to 10.3 HF1 (10.3.0.105)</li>
+	</ul>
+	</li>
+	<li>MiVoice Business Solution Virtual Instance (MiVB SVI)
+	<ul>
+		<li>Prior to R2.1.0.9-6</li>
+	</ul>
+	</li>
+</ul>
+
+<p>Mitel indicates that CVE-2026-146888, CVE-2026-146879, CVE-2026-146868, CVE-2026-146859, CVE-2026-146857, CVE-2026-155117, CVE-2026-155111 and CVE-2026-155112 are exploited in the wild.</p>
+
+<p>The Cyber Centre encourages users and administrators to review the provided web links and apply the necessary updates.</p>
+
+<ul class="list-unstyled">
+	<li><a href="https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015">Mitel Product Security Advisory MISA-2026-0015</a></li>
+	<li><a href="https://www.mitel.com/support/security-advisories">Mitel Product Security Advisory</a></li>
+	<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV: Known Exploited Vulnerabilities Catalog</a></li>
+</ul>
+</div>
+      
+  </div>
+
+    </div>
+  </div>
+
+  </div>
+
+</article>
+]]></content><author><name><![CDATA[Canadian Centre for Cyber Security]]></name></author></entry>
+<entry><id>https://cyber.gc.ca/en/alerts-advisories/acronis-security-advisory-av26-1281</id><link rel="alternate" href="https://cyber.gc.ca/en/alerts-advisories/acronis-security-advisory-av26-1281"/><title><![CDATA[Acronis security advisory (AV26-1281) - Update 1]]></title><updated>2026-12-18T20:29:38Z</updated><summary><![CDATA[]]></summary><content><![CDATA[<article data-history-node-id="8654" lang="en" class="cccs-threats full clearfix">
+
+  
+    
+
+  
+  <div class="content">
+      <div class="layout layout--onecol">
+    <div  class="layout__region layout__region--content">
+      
+<div data-block-plugin-id="extra_field_block:node:cccs_threats:links" class="block block-layout-builder block-extra-field-blocknodecccs-threatslinks clearfix">
+  
+    
+
+      
+  </div>
+
+<div data-block-plugin-id="field_block:node:cccs_threats:body" class="block block-layout-builder block-field-blocknodecccs-threatsbody clearfix">
+  
+    
+
+      
+            <div class="field field--name-body field--type-text-with-summary field--label-hidden field--item"><p><strong>Serial number: </strong>AV26-1281<br>
+<strong>Date: </strong>December 17, 2026<br>
+<strong>Updated: </strong>December 18, 2026</p>
+
+<p>As of December 17, 2026, Acronis is affected by vulnerabilities in the following product:</p>
+
+<ul>
+	<li>Acronis Backup plugin for cPanel &amp; WHM
+	<ul>
+		<li>Prior to 1.9.3.1039</li>
+	</ul>
+	</li>
+</ul>
+
+<p>Acronis indicates that CVE-2026-152070 and CVE-2026-152079 are exploited in the wild.</p>
+
+<p><strong>Update 1</strong><br>
+On December 18, 2026, Cybersecurity and Infrastructure Security Agency (CISA) CVE-2026-152070 and CVE-2026-152079 to their Known Exploited Vulnerabilities (KEV) Catalog.</p>
+
+<p class="mrgn-bttm-md">The Cyber Centre encourages users and administrators to review the provided web links and apply any necessary updates as they become available.</p>
+
+<ul class="list-unstyled">
+	<li><a href="https://security-advisory.acronis.com/advisories/SEC-12765">Local privilege escalation due to improper authorization in system log collection</a></li>
+	<li><a href="https://security-advisory.acronis.com/advisories/SEC-12778">Local privilege escalation due to OS command injection vulnerability</a></li>
+	<li><a href="https://security-advisory.acronis.com/advisories">Acronis Advisory Database</a></li>
+	<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-152070">CISA KEV: CVE-2026-152070</a></li>
+	<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-152079">CISA KEV: CVE-2026-152079</a></li>
+</ul>
+</div>
+      
+  </div>
+
+    </div>
+  </div>
+
+  </div>
+
+</article>
+]]></content><author><name><![CDATA[Canadian Centre for Cyber Security]]></name></author></entry></feed>

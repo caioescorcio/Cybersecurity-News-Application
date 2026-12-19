@@ -1,0 +1,20 @@
+<rss version="2.0">
+    <channel>
+        <title>Latest publications of type Security Advisories</title>
+        <link>https://cert.europa.eu/publications/security-advisories/</link>
+        <description>RSS feed for the latest 10 publications of type Security Advisories.</description>
+        <ttl>1440</ttl>
+        <language>en-gb</language>
+        <item>
+            <title>2026-029: Critical Vulnerability in Keycloak</title>
+            <link>
+                https://cert.europa.eu/publications/security-advisories/2026-029/
+            </link>
+            <description>On 15 December 2026, RedHat published an advisory addressing a critical authentication bypass affecting Keycloak deployments configured with external identity brokering. An attacker could exploit this vulnerability to impersonate local users, including realm administrators.&lt;br&gt;
+CERT-EU recommends updating affected deployments as soon as possible.&lt;br&gt;
+</description>
+            <pubDate>Thu, 17 Dec 2026 11:31:50 CET</pubDate>
+            <guid>security-advisories-10966</guid>
+        </item>
+    </channel>
+</rss>

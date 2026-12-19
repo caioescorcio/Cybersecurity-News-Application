@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=CyberWatch
+Comment=Cybersecurity news and vulnerabilities
+Exec="@FOLDER@/CyberWatch"
+Icon=cyberwatch
+Terminal=false
+Categories=Network;News;Security;
+StartupWMClass=cyberwatch

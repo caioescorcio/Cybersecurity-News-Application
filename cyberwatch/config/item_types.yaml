@@ -1,0 +1,105 @@
+# Keyword rules that classify items. Regular expressions, case-insensitive.
+#
+# They run on the original text, so each list mixes English, French, German,
+# Portuguese and Chinese. A match in the title counts three times as much as one
+# in the summary; ties go to the type listed first.
+#
+# In your own item_types.yaml, a list that starts with "+" extends this one
+# instead of replacing it, for example:
+#   types:
+#     phishing: ["+", "golpe do pix"]
+
+types:
+  ransomware:
+    - 'ransomware'
+    - 'ran[çc]on(?:giciel|logiciel)'
+    - 'erpressungs(?:trojaner|software)|verschlüsselungstrojaner'
+    - '勒索(?:软件|病毒|攻击|组织|团伙)?'
+    - '\bextortion (?:group|gang|operation)'
+
+  data-breach:
+    - '\b(?:data|security|third-party|supplier|cyber\w*) breach|\bbreach (?:exposes?|affects?|impacts?|hits)|\bleaks? (?:data|records)|\bdata leak'
+    - '(?:personal|customer|patient|health|user)\W+(?:\w+\W+){0,3}(?:exposed|stolen|leaked)|(?:stole|stolen|exposes?|exposed)\W+(?:\w+\W+){0,4}(?:data|records|details)'
+    - 'fuites?\W+(?:\w+\W+)?(?:de données|affichées?|revendiquées?)|données\W+(?:\w+\W+){0,4}(?:dérobées|volées|exposées)|vol de données'
+    - 'daten(?:panne|leck|diebstahl|abfluss)|diebstahl von \w*daten|daten (?:gestohlen|erbeutet)'
+    - 'vazamentos?\b|vazam\b|dados\W+(?:\w+\W+){0,3}(?:expostos|vazados|roubados)|expõe (?:dados|credenciais)'
+    - '(?:数据|信息|资料)泄[露漏]|泄[露漏]数据'
+
+  apt:
+    - '\bAPT-?\s?\d+\b|advanced persistent threat|nation[- ]state|state[- ](?:sponsored|backed|linked)'
+    - '(?:china|chinese|russian?|iran|iranian|north korean?|dprk|belarus\w*)[- ](?:linked|nexus|aligned|backed|based|state|government|hackers?|spies|threat|apt|cyber ?spies)'
+    - '\b(?:cyber[- ]?)?espionage\b|\bspyware\b'
+    - '(?:cyber)?espionnage|spionage|ciberespionagem|espionagem|étatiques?\b.{0,30}(?:attaqu|pirat)'
+    - '网络间谍|间谍(?:活动|软件)|国家级|APT\s?组织|APT攻击'
+
+  malware:
+    - '\bmalware\b|\bbackdoors?\b|\btrojan\w*|\bbotnets?\b|\b(?:info)?stealers?\b|\brootkits?\b|\bbootkits?\b|\bloaders?\b|\bwipers?\b|\bworms?\b|\bcryptominers?\b|\b(?-i:[A-Z]\w*RAT)\b'
+    - 'maliciel|logiciels? malveillants?|porte dérobée|cheval de troie'
+    - 'schadsoftware|trojaner|hintertür'
+    - 'código malicioso|cavalo de troia|\btrojans?\b|software malicioso'
+    - '木马|后门|恶意(?:软件|代码|程序)|僵尸网络|挖矿|病毒'
+
+  phishing:
+    - '\b(?:spear-?)?phish\w*|\b(?:smish|vish|quish)ing\b|\bscam(?:s|mers?)?\b|\bfraud(?:sters?)?\b|\bclickfix\b|business email compromise|social engineering'
+    - 'hameçonnage|arnaques?\b|escroquerie|usurpation'
+    - 'betr(?:ug|üger)\w*|\bquishing\b'
+    - '\bgolp(?:e|es|istas?)\b|\bfraudes?\b|engenharia social'
+    - '钓鱼|诈骗|社会工程'
+
+  exploit:
+    - '\bproof[- ]of[- ]concept\b|\bPoC\b|\bexploit (?:code|released|available|published|kit)\b|\bpublic exploit|metasploit (?:module|wrap)|\bexploits released'
+    - 'exploit public|preuve de concept|code d.exploitation'
+    - 'exploit(?:code)?\W+(?:verfügbar|veröffentlicht|aufgetaucht)|erste exploits'
+    - 'prova de conceito|exploit público|código de exploração'
+    - '漏洞(?:复现|利用代码)|复现\)'
+
+  incident:
+    - '\bcyber[- ]?(?:attack|incident)s?\b|\bhacked\b|\bunder attack\b|hit by (?:a )?(?:cyber|hack)|\bhackers? (?:hit|breach|stole|steal|attack|target)\w*|takes? .{0,30}offline|\bDDoS\b|supply[- ]chain (?:attack|compromise)|\bintrusion\b|\bcompromised\b'
+    - 'cyberattaques?|attaque informatique|piratage|piratée?s?\b|victime d.une'
+    - 'cyber(?:angriff|attacke|vorfall)\w*|gehackt|hackerangriff|angriffe? auf'
+    - 'ataques? (?:cibernético|hacker)s?|ciberataques?|\bataque à\b|invas(?:ão|ões)|hackers (?:roubam|invadem|atacam)'
+    - '网络攻击|黑客(?:攻击|入侵)|遭.{0,8}攻击|供应链(?:攻击|投毒)|入侵'
+
+  vulnerability:
+    - '\bvulnerabilit(?:y|ies)\b|\bflaws?\b|\bCVE-\d{4}-|\bzero[- ]?days?\b|\b0-?days?\b|\bRCE\b|remote code execution|privilege escalation|(?:authentication|security) bypass|\bsecurity (?:bug|hole)s?\b|use[- ]after[- ]free|buffer overflow|SQL injection|cross-site scripting'
+    - 'vulnérabilités?|failles?\b'
+    - '(?:schwach|sicherheits)(?:stelle|lücke)\w*|\blücken?\b|rechteausweitung'
+    - 'vulnerabilidades?|falhas? (?:crítica|grave|de segurança)s?|\bfalhas?\b'
+    - '漏洞|提权|远程代码执行|命令执行|注入'
+
+  advisory:
+    - '\bsecurity (?:advisory|advisories|bulletin|update|notice|release)\b|\bpatch(?:es|ed)?\b|\badvisory\b|\bout-of-band\b|\bstable (?:channel )?update\b|\breleases? (?:security )?(?:fix|update|patch)\w*'
+    - 'avis de sécurité|bulletin|mises? à jour|correctifs?|\bcorrige\b'
+    - 'sicherheits(?:update|patch|hinweis|warnung)\w*|patchen|schließt .{0,20}lücken|\bupdates?\b.{0,30}(?:lücke|sicherheit)'
+    - 'atualizaç(?:ão|ões) de segurança|\bcorrige\b|boletim|\bcorreç(?:ão|ões)\b'
+    - '安全(?:公告|更新|通告)|补丁'
+
+  policy:
+    - '\b(?:regulation|legislation|lawmakers?|directive|sanctions?|senate|congress|parliament|compliance|GDPR|NIS ?2|cyber resilience act|executive order|indicted|sentenced|charged|prison)\b|\bbill C-\d+|\baction plan\b'
+    - 'règlement|législation|projet de loi|sanctions?\b|\bRGPD\b|condamné'
+    - 'gesetz\w*|verordnung|richtlinie|\bDSGVO\b|strafmaß|gericht'
+    - '\blei\b|legisla(?:ção|tivo)|regulamenta\w*|\bLGPD\b|projeto de lei|projeto na câmara|\bANPD\b'
+    - '法规|条例|立法|合规|监管|通报'
+
+# Text claiming that a vulnerability is being exploited right now.
+exploited:
+  - '\bactive(?:ly)? exploit\w*|\bexploited in (?:the wild|attacks|the attacks)|\bunder (?:active )?(?:exploitation|attack)\b|\b(?:hackers|attackers|threat actors|cybercriminals)(?: are| have been)?(?: actively)? exploit(?:ing|ed)?\b|\bflaws? exploited\b|\bexploited (?:zero|0)[- ]?day|\bin[- ]the[- ]wild exploit\w*|\bknown exploited\b|\bmass[- ]exploit\w*|\bexploitation of vulnerabilit\w+ affecting'
+  - 'activement exploitée?s?|exploitée?s? (?:activement|dans (?:le cadre )?d(?:es|.)\s?attaques)|exploitation active|(?:est|sont) exploitée?s?\b'
+  - 'aktiv (?:aus|ange)\w*(?:nutzt|griffen)|\b(?:wird|werden|bereits|seit)\b[^.;]{0,30}\bausgenutzt|aktive ausnutzung|angriffe .{0,40}(?:beobachtet|laufen)|attackieren|angreifer nutzen'
+  - 'ativamente explorad[ao]s?|explora(?:ção|da|das) ativa(?:mente)?|explora(?:m|ram) (?:falha|vulnerabilidade)\w*|exploração de falha|(?:falhas?|vulnerabilidades?)(?: \w+){0,2} explorad[ao]s?'
+  - '在野(?:利用|攻击)|野外利用|正(?:在)?被.{0,10}利用|已被.{0,8}利用|遭.{0,6}利用'
+
+# Removed before looking for "exploited", because they say the opposite.
+not_exploited:
+  - '\b(?:no|any|without) (?:known |public |current )?(?:evidence|reports?|indications?|signs?|instances?)[^.;]{0,50}?\bexploit\w*(?: in the wild)?'
+  - '\bnot (?:aware|know)[^.;]{0,70}?\bexploit\w*(?: in the wild)?'
+  - '\bnot (?:yet |currently |known to be |been |believed to be )*(?:actively |publicly )?(?:being )?exploited(?: in the wild)?'
+  - '(?:aucune|pas)[^.;]{0,40}exploit\w*|(?:keine|nicht)[^.;]{0,40}ausgenutzt|(?:não|sem)[^.;]{0,40}explora\w*|(?:暂未|尚未|未)[^。；]{0,12}利用'
+
+# Text claiming that exploit code is public.
+public_exploit:
+  - '\b(?:public|proof[- ]of[- ]concept|PoC)\b[^.;]{0,25}\b(?:exploit|code|available|released|published)\b|\bexploit (?:code )?(?:released|available|published|public)\b|\bexploit has been (?:made|disclosed)|\bexploit is now public'
+  - 'preuve de concept|code d.exploitation (?:public|disponible)'
+  - 'exploit(?:code)?\W+(?:ist )?(?:verfügbar|öffentlich|veröffentlicht)|erste exploits'
+  - 'prova de conceito|exploit (?:público|disponível)'
+  - 'PoC已?公开|利用代码已?公开|漏洞复现|复现\)'

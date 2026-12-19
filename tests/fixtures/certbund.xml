@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>BSI Warn- und Informationsdienst (WID): Schwachstellen-Informationen (Security Advisories)</title>
+    <link>https://wid.cert-bund.de/portal/wid/securityadvisory</link>
+    <description>BSI Warn- und Informationsdienst (WID) RSS Feed zur Verteilung Schwachstellen-Informationen (Security Advisories)</description>
+    <pubDate>Sat, 19 Dec 2026 14:17:01 GMT</pubDate>
+    <item>
+      <title>[NEU] [hoch] Red Hat Ansible Automation Platform: Schwachstelle ermöglicht Umgehen von Sicherheitsvorkehrungen</title>
+      <link>https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5424</link>
+      <description>Ein entfernter, authentisierter Angreifer kann eine Schwachstelle in Red Hat Ansible Automation Platform ausnutzen, um Sicherheitsvorkehrungen zu umgehen und Dateien zu manipulieren.</description>
+      <category>hoch</category>
+      <pubDate>Fri, 18 Dec 2026 12:50:46 GMT</pubDate>
+    </item>
+<item>
+      <title>[NEU] [mittel] NeoVIM: Schwachstelle ermöglicht Ausführen von beliebigem Programmcode mit Benutzerrechten</title>
+      <link>https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5423</link>
+      <description>Ein entfernter, anonymer Angreifer kann eine Schwachstelle in NeoVIM ausnutzen, um möglicherweise beliebigen Programmcode mit Benutzerrechten auszuführen oder einen Denial of Service Zustand herbeizuführen.</description>
+      <category>mittel</category>
+      <pubDate>Fri, 18 Dec 2026 12:45:47 GMT</pubDate>
+    </item>
+  </channel>
+</rss>

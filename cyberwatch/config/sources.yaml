@@ -1,0 +1,965 @@
+# CyberWatch sources.
+#
+# These are the defaults shipped with the application. Do not edit them here:
+# put your own sources and overrides in the sources.yaml of your config folder
+# (run "python -m cyberwatch sources" to see where). There, an entry with an
+# existing id changes only the fields you list, for example:
+#
+#   sources:
+#     - id: zataz
+#       enabled: false
+#
+# Required: id, name, url, language, trust_level (1-5)
+#   type     (rss|atom|html|json)
+#   country  (FR|DE|UK|US|BR|CN|CA|INTL)
+#   category (gov-cert|vendor-advisory|news|exploit|vuln-db|threat-intel|blog)
+# Optional: enabled, refresh_minutes (60), timeout_seconds (15), max_items (200),
+#   timezone (zone of dates without an offset), identity (url|guid|title),
+#   include_pattern (regex over url, title and summary), purpose (items|enrichment),
+#   item_type (skips keyword classification; see item_types.yaml),
+#   full_text (true; false never opens the pages of the items),
+#   note (shown in the UI), json (see sources/json_api.py), selectors (see
+#   sources/html.py).
+#
+# Every URL was checked on 2026-12-19.
+
+sources:
+  # ---------------------------------------------------------------- International
+  - id: nvd
+    name: NVD - new CVEs
+    # pubStartDate returns the newly published CVEs in one page. The incremental
+    # sync by lastModStartDate needs paging, and belongs to the enrichment step.
+    url: "https://services.nvd.nist.gov/rest/json/cves/2.0?resultsPerPage=2000&pubStartDate={utc_minus_2d}&pubEndDate={utc_now}"
+    type: json
+    country: INTL
+    language: en
+    category: vuln-db
+    item_type: vulnerability
+    trust_level: 5
+    refresh_minutes: 120
+    timeout_seconds: 60
+    max_items: 2000
+    json:
+      items_path: vulnerabilities
+      fields:
+        title: "{cve.id}: {cve.descriptions.0.value}"
+        url: "https://nvd.nist.gov/vuln/detail/{cve.id}"
+        summary: "{cve.descriptions.0.value}"
+        published: "{cve.published}"
+
+  - id: epss
+    name: FIRST EPSS scores
+    url: "https://api.first.org/data/v1/epss?epss-gt=0.95&limit=100"
+    type: json
+    country: INTL
+    language: en
+    category: vuln-db
+    trust_level: 5
+    refresh_minutes: 1440
+    purpose: enrichment
+    note: Adds exploit probabilities to CVEs; does not produce items.
+    json:
+      items_path: data
+      fields:
+        title: "{cve}: {epss}"
+        url: "https://api.first.org/data/v1/epss?cve={cve}"
+        published: "{date}"
+
+  - id: exploit-db
+    name: Exploit-DB
+    url: https://www.exploit-db.com/rss.xml
+    type: rss
+    country: INTL
+    language: en
+    category: exploit
+    item_type: exploit
+    trust_level: 4
+
+  - id: github-advisories
+    name: GitHub Security Advisories
+    url: "https://api.github.com/advisories?per_page=100&type=reviewed"
+    type: json
+    country: INTL
+    language: en
+    category: vuln-db
+    item_type: vulnerability
+    trust_level: 4
+    json:
+      fields:
+        title: "{summary}"
+        url: "{html_url}"
+        summary: "{description}"
+        published: "{published_at}"
+      tags: ["{cve_id}", "{ghsa_id}", "{severity}"]
+
+  - id: zdi-published
+    name: Zero Day Initiative - published
+    url: https://www.zerodayinitiative.com/rss/published/
+    type: rss
+    country: INTL
+    language: en
+    category: vuln-db
+    item_type: vulnerability
+    trust_level: 4
+
+  - id: zdi-upcoming
+    name: Zero Day Initiative - upcoming
+    url: https://www.zerodayinitiative.com/rss/upcoming/
+    type: rss
+    country: INTL
+    language: en
+    category: vuln-db
+    item_type: vulnerability
+    trust_level: 4
+    refresh_minutes: 360
+    timeout_seconds: 30
+    identity: title  # Every entry links to the same page.
+
+  - id: cert-eu
+    name: CERT-EU security advisories
+    url: https://cert.europa.eu/publications/security-advisories-rss
+    type: rss
+    country: INTL
+    language: en
+    category: gov-cert
+    item_type: advisory
+    trust_level: 5
+
+  - id: oss-security
+    name: oss-security mailing list
+    url: https://seclists.org/rss/oss-sec.rss
+    type: rss
+    country: INTL
+    language: en
+    category: vuln-db
+    trust_level: 3
+
+  - id: full-disclosure
+    name: Full Disclosure mailing list
+    url: https://seclists.org/rss/fulldisclosure.rss
+    type: rss
+    country: INTL
+    language: en
+    category: exploit
+    trust_level: 2
+
+  # Vendors
+  - id: msrc
+    name: Microsoft Security Update Guide
+    url: https://api.msrc.microsoft.com/update-guide/rss
+    type: rss
+    country: INTL
+    language: en
+    category: vendor-advisory
+    item_type: advisory
+    trust_level: 5
+    full_text: false
+    note: The article pages need JavaScript.
+    timeout_seconds: 30
+
+  - id: cisco
+    name: Cisco security advisories
+    url: https://sec.cloudapps.cisco.com/security/center/psirtrss20/CiscoSecurityAdvisory.xml
+    type: rss
+    country: INTL
+    language: en
+    category: vendor-advisory
+    item_type: advisory
+    trust_level: 5
+
+  - id: fortinet
+    name: Fortinet PSIRT
+    url: https://filestore.fortinet.com/fortiguard/rss/ir.xml
+    type: rss
+    country: INTL
+    language: en
+    category: vendor-advisory
+    item_type: advisory
+    trust_level: 5
+
+  - id: palo-alto
+    name: Palo Alto Networks advisories
+    url: https://security.paloaltonetworks.com/rss.xml
+    type: rss
+    country: INTL
+    language: en
+    category: vendor-advisory
+    item_type: advisory
+    trust_level: 5
+
+  - id: ubuntu-usn
+    name: Ubuntu security notices
+    url: https://ubuntu.com/security/notices/rss.xml
+    type: rss
+    country: INTL
+    language: en
+    category: vendor-advisory
+    item_type: advisory
+    trust_level: 5
+
+  - id: debian-dsa
+    name: Debian security advisories
+    url: https://www.debian.org/security/dsa
+    type: rss
+    country: INTL
+    language: en
+    category: vendor-advisory
+    item_type: advisory
+    trust_level: 5
+
+  - id: chrome-releases
+    name: Chrome Releases
+    url: https://feeds.feedburner.com/GoogleChromeReleases
+    type: atom
+    country: INTL
+    language: en
+    category: vendor-advisory
+    item_type: advisory
+    trust_level: 5
+
+  # Threat research
+  - id: talos
+    name: Cisco Talos
+    url: https://blog.talosintelligence.com/rss/
+    type: rss
+    country: INTL
+    language: en
+    category: threat-intel
+    trust_level: 4
+
+  - id: unit42
+    name: Palo Alto Unit 42
+    url: https://unit42.paloaltonetworks.com/feed/
+    type: rss
+    country: INTL
+    language: en
+    category: threat-intel
+    trust_level: 4
+
+  - id: google-threat-intel
+    name: Google Threat Intelligence
+    url: https://cloudblog.withgoogle.com/topics/threat-intelligence/rss/
+    type: rss
+    country: INTL
+    language: en
+    category: threat-intel
+    trust_level: 4
+
+  - id: microsoft-security-blog
+    name: Microsoft Security Blog
+    url: https://www.microsoft.com/en-us/security/blog/feed/
+    type: rss
+    country: INTL
+    language: en
+    category: threat-intel
+    trust_level: 4
+
+  - id: securelist
+    name: Kaspersky Securelist
+    url: https://securelist.com/feed/
+    type: rss
+    country: INTL
+    language: en
+    category: threat-intel
+    trust_level: 4
+
+  - id: check-point-research
+    name: Check Point Research
+    url: https://research.checkpoint.com/feed/
+    type: rss
+    country: INTL
+    language: en
+    category: threat-intel
+    trust_level: 4
+
+  - id: project-zero
+    name: Google Project Zero
+    url: https://projectzero.google/feed.xml
+    type: atom
+    country: INTL
+    language: en
+    category: blog
+    trust_level: 5
+    refresh_minutes: 360
+
+  - id: rapid7
+    name: Rapid7 blog
+    url: https://www.rapid7.com/rss.xml
+    type: rss
+    country: INTL
+    language: en
+    category: exploit
+    trust_level: 4
+    note: Includes the weekly Metasploit module wrap-up.
+
+  - id: ransomware-live
+    name: Ransomware.live victims
+    url: https://www.ransomware.live/rss.xml
+    type: rss
+    country: INTL
+    language: en
+    category: threat-intel
+    trust_level: 2
+    enabled: false
+    note: Works, but posts about 200 unverified claims by ransomware gangs at a time. Enable it if you want them.
+
+  # ---------------------------------------------------------------- United States
+  - id: cisa-kev
+    name: CISA Known Exploited Vulnerabilities
+    url: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
+    type: json
+    country: US
+    language: en
+    category: vuln-db
+    item_type: exploited
+    trust_level: 5
+    json:
+      items_path: vulnerabilities
+      fields:
+        title: "{cveID}: {vulnerabilityName}"
+        url: "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve={cveID}"
+        summary: "{shortDescription} Required action: {requiredAction}"
+        published: "{dateAdded}"
+      tags: ["{cveID}", "{vendorProject}", "{product}"]
+
+  - id: cisa-advisories
+    name: CISA cybersecurity advisories
+    url: https://www.cisa.gov/cybersecurity-advisories/all.xml
+    type: rss
+    country: US
+    language: en
+    category: gov-cert
+    trust_level: 5
+    enabled: false
+    note: The feed is alive, but CISA's CDN answers 403 to Python HTTP clients. Partly covered by cisa-ics, cisa-kev and cis-advisories.
+
+  - id: cisa-ics
+    name: CISA ICS advisories (CSAF)
+    url: https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/cisa-csaf-ot-feed-tlp-white.json
+    type: json
+    country: US
+    language: en
+    category: gov-cert
+    item_type: advisory
+    trust_level: 5
+    full_text: false
+    refresh_minutes: 180
+    note: Published by CISA on GitHub.
+    json:
+      items_path: feed.entry
+      fields:
+        title: "{id}: {title}"
+        url: "https://www.cisa.gov/news-events/ics-advisories/{id|lower}"
+        published: "{published}"
+      url_replace:
+        "/ics-advisories/icsma-": "/ics-medical-advisories/icsma-"
+
+  - id: cis-advisories
+    name: CIS / MS-ISAC advisories
+    url: https://www.cisecurity.org/feed/advisories
+    type: rss
+    country: US
+    language: en
+    category: gov-cert
+    item_type: advisory
+    trust_level: 4
+
+  - id: sans-isc
+    name: SANS Internet Storm Center
+    url: https://isc.sans.edu/rssfeed_full.xml
+    type: rss
+    country: US
+    language: en
+    category: threat-intel
+    trust_level: 4
+
+  - id: bleepingcomputer
+    name: BleepingComputer
+    url: https://www.bleepingcomputer.com/feed/
+    type: rss
+    country: US
+    language: en
+    category: news
+    trust_level: 4
+
+  - id: the-hacker-news
+    name: The Hacker News
+    url: https://feeds.feedburner.com/TheHackersNews
+    type: rss
+    country: US
+    language: en
+    category: news
+    trust_level: 3
+    full_text: false
+    note: The article pages refuse automated clients.
+
+  - id: securityweek
+    name: SecurityWeek
+    url: https://www.securityweek.com/feed/
+    type: rss
+    country: US
+    language: en
+    category: news
+    trust_level: 4
+    full_text: false
+    note: The article pages refuse automated clients.
+
+  - id: dark-reading
+    name: Dark Reading
+    url: https://www.darkreading.com/rss.xml
+    type: rss
+    country: US
+    language: en
+    category: news
+    trust_level: 4
+    full_text: false
+    note: The article pages refuse automated clients.
+
+  - id: the-record
+    name: The Record
+    url: https://therecord.media/feed
+    type: rss
+    country: US
+    language: en
+    category: news
+    trust_level: 4
+
+  - id: krebs
+    name: Krebs on Security
+    url: https://krebsonsecurity.com/feed/
+    type: rss
+    country: US
+    language: en
+    category: news
+    trust_level: 4
+
+  - id: help-net-security
+    name: Help Net Security
+    url: https://www.helpnetsecurity.com/feed/
+    type: rss
+    country: US
+    language: en
+    category: news
+    trust_level: 4
+
+  - id: cyberscoop
+    name: CyberScoop
+    url: https://cyberscoop.com/feed/
+    type: rss
+    country: US
+    language: en
+    category: news
+    trust_level: 4
+
+  # ---------------------------------------------------------------- France
+  - id: cert-fr-alerts
+    name: CERT-FR - alertes
+    url: https://cert.cyber.gouv.fr/alerte/feed/
+    type: rss
+    country: FR
+    language: fr
+    category: gov-cert
+    item_type: advisory
+    trust_level: 5
+
+  - id: cert-fr
+    name: CERT-FR - all publications
+    url: https://cert.cyber.gouv.fr/feed/
+    type: rss
+    country: FR
+    language: fr
+    category: gov-cert
+    trust_level: 5
+
+  - id: cert-sante
+    name: CERT Santé - cyberveille
+    url: https://esante.gouv.fr/alertes-et-vulnerabilites/rss.xml
+    type: rss
+    country: FR
+    language: fr
+    category: gov-cert
+    trust_level: 5
+    enabled: false
+    note: Moved from cyberveille.esante.gouv.fr, and now behind a bot challenge that needs a real browser.
+
+  - id: lemagit
+    name: LeMagIT
+    url: https://www.lemagit.fr/rss/ContentSyndication.xml
+    type: rss
+    country: FR
+    language: fr
+    category: news
+    trust_level: 4
+    include_pattern: 'cyber|sécurité|securite|ransom|rançon|vulnérab|faille|piratage|malware|phishing|zero.?day|\bSOC\b|\bCVE-'
+    note: There is no security-only feed, so the general feed is filtered by keywords.
+
+  - id: zataz
+    name: ZATAZ
+    url: https://www.zataz.com/feed/
+    type: rss
+    country: FR
+    language: fr
+    category: news
+    trust_level: 3
+
+  - id: le-monde-informatique
+    name: Le Monde Informatique - sécurité
+    url: https://www.lemondeinformatique.fr/flux/cybersecurite-conformite.xml
+    type: rss
+    country: FR
+    language: fr
+    category: news
+    trust_level: 4
+
+  # ---------------------------------------------------------------- Germany
+  - id: cert-bund
+    name: BSI CERT-Bund advisories (WID)
+    url: https://wid.cert-bund.de/content/public/securityAdvisory/rss
+    type: rss
+    country: DE
+    language: de
+    category: gov-cert
+    item_type: advisory
+    trust_level: 5
+    full_text: false
+    note: The article pages need JavaScript.
+    max_items: 250
+
+  - id: bsi-warnings
+    name: BSI Cyber-Sicherheitswarnungen
+    url: https://www.bsi.bund.de/SiteGlobals/Functions/RSSFeed/RSSNewsfeed/RSSNewsfeed_CSW.xml
+    type: rss
+    country: DE
+    language: de
+    category: gov-cert
+    item_type: advisory
+    trust_level: 5
+
+  - id: heise-alerts
+    name: heise Security - alerts
+    url: https://www.heise.de/security/Alerts/feed.xml
+    type: atom
+    country: DE
+    language: de
+    category: news
+    trust_level: 4
+
+  - id: heise-security
+    name: heise Security - news
+    url: https://www.heise.de/security/feed.xml
+    type: atom
+    country: DE
+    language: de
+    category: news
+    trust_level: 4
+
+  - id: golem-security
+    name: Golem - Security
+    url: https://rss.golem.de/rss.php?ms=security&feed=RSS2.0
+    type: rss
+    country: DE
+    language: de
+    category: news
+    trust_level: 4
+    full_text: false
+    note: The article pages show a consent wall instead.
+
+  # ---------------------------------------------------------------- United Kingdom
+  - id: ncsc-all
+    name: NCSC - all content
+    url: https://www.ncsc.gov.uk/api/1/services/v1/all-rss-feed.xml
+    type: rss
+    country: UK
+    language: en
+    category: gov-cert
+    trust_level: 5
+
+  - id: ncsc-news
+    name: NCSC - news
+    url: https://www.ncsc.gov.uk/api/1/services/v1/news-rss-feed.xml
+    type: rss
+    country: UK
+    language: en
+    category: gov-cert
+    trust_level: 5
+
+  - id: ncsc-blog
+    name: NCSC - blog
+    url: https://www.ncsc.gov.uk/api/1/services/v1/blog-post-rss-feed.xml
+    type: rss
+    country: UK
+    language: en
+    category: blog
+    trust_level: 5
+    refresh_minutes: 360
+
+  - id: ncsc-reports
+    name: NCSC - reports
+    url: https://www.ncsc.gov.uk/api/1/services/v1/report-rss-feed.xml
+    type: rss
+    country: UK
+    language: en
+    category: gov-cert
+    trust_level: 5
+    refresh_minutes: 360
+
+  - id: the-register
+    name: The Register - security
+    url: https://www.theregister.com/security/headlines.atom
+    type: atom
+    country: UK
+    language: en
+    category: news
+    trust_level: 4
+
+  - id: computer-weekly
+    name: Computer Weekly - security
+    url: https://www.computerweekly.com/rss/IT-security.xml
+    type: rss
+    country: UK
+    language: en
+    category: news
+    trust_level: 4
+    full_text: false
+    note: The article pages refuse automated clients.
+
+  - id: infosecurity-magazine
+    name: Infosecurity Magazine
+    url: https://www.infosecurity-magazine.com/rss/news/
+    type: rss
+    country: UK
+    language: en
+    category: news
+    trust_level: 4
+
+  # ---------------------------------------------------------------- Canada
+  - id: cccs-alerts
+    name: Canadian Centre for Cyber Security
+    url: https://www.cyber.gc.ca/api/cccs/atom/v1/get?feed=alerts_advisories&lang=en
+    type: atom
+    country: CA
+    language: en
+    category: gov-cert
+    item_type: advisory
+    trust_level: 5
+
+  - id: citizen-lab
+    name: The Citizen Lab
+    url: https://citizenlab.ca/feed/
+    type: rss
+    country: CA
+    language: en
+    category: threat-intel
+    trust_level: 5
+    refresh_minutes: 360
+
+  - id: betakit-cybersecurity
+    name: BetaKit - cybersecurity
+    url: https://betakit.com/tag/cybersecurity/feed/
+    type: rss
+    country: CA
+    language: en
+    category: news
+    trust_level: 3
+    refresh_minutes: 360
+
+  - id: it-world-canada
+    name: IT World Canada - security
+    url: https://www.itworldcanada.com/category/security/feed
+    type: rss
+    country: CA
+    language: en
+    category: news
+    trust_level: 3
+    enabled: false
+    note: Cloudflare blocks automated clients. Replaced by betakit-cybersecurity and citizen-lab.
+
+  # ---------------------------------------------------------------- Brazil
+  - id: ctir-gov-alerts
+    name: CTIR Gov - alertas
+    url: "https://www.gov.br/gsi/pt-br/assuntos/ctir/alertas/{year}"
+    type: html
+    country: BR
+    language: pt
+    category: gov-cert
+    trust_level: 5
+    refresh_minutes: 180
+    timeout_seconds: 30
+    timezone: America/Sao_Paulo
+    note: Read from a web page. The date is that of the last change.
+    selectors:
+      item: article.entry
+      title: ".summary a, .description"
+      summary: .description
+      date: .documentByLine
+      date_format: "%d/%m/%Y %Hh%M"
+
+  - id: ctir-gov-recommendations
+    name: CTIR Gov - recomendações
+    url: "https://www.gov.br/gsi/pt-br/assuntos/ctir/recomendacoes/{year}"
+    type: html
+    country: BR
+    language: pt
+    category: gov-cert
+    trust_level: 5
+    refresh_minutes: 180
+    timeout_seconds: 30
+    timezone: America/Sao_Paulo
+    note: Read from a web page. The date is that of the last change.
+    selectors:
+      item: article.entry
+      title: ".summary a, .description"
+      summary: .description
+      date: .documentByLine
+      date_format: "%d/%m/%Y %Hh%M"
+
+  - id: cisc-gov-br
+    name: CISC Gov.br - alertas de cibersegurança
+    # What the page https://www.gov.br/cisc/pt-br/alertas-de-ciberseguranca itself loads.
+    url: "https://www.gov.br/cisc/++api++/pt-br/alertas-de-ciberseguranca/@search?sort_on=effective&sort_order=descending&b_size=30&metadata_fields=effective"
+    type: json
+    country: BR
+    language: pt
+    category: gov-cert
+    trust_level: 5
+    refresh_minutes: 180
+    timeout_seconds: 30
+    include_pattern: "alertas-de-ciberseguranca/."
+    json:
+      items_path: items
+      fields:
+        title: "{title}"
+        url: "{@id}"
+        summary: "{description}"
+        published: "{effective}"
+
+  - id: cais-rnp
+    name: CAIS / RNP - alertas
+    url: https://www.rnp.br/servicos/cais/
+    type: html
+    country: BR
+    language: pt
+    category: gov-cert
+    trust_level: 4
+    refresh_minutes: 180
+    timeout_seconds: 30
+    timezone: America/Sao_Paulo
+    # The address of an alert changes with each revision of its file.
+    identity: title
+    note: Read from a web page. The alerts are text files.
+    selectors:
+      item: .alertadocaislist
+      title: "#artigostitulo"
+      link: "#artigosdownload a"
+      date: "#artigostitulo"
+      date_format: "%d/%m/%Y"
+
+  - id: cert-br
+    name: CERT.br
+    url: https://cert.br/rss/certbr-rss.xml
+    identity: guid  # Several posts link to the same page.
+    type: rss
+    country: BR
+    language: pt
+    category: gov-cert
+    trust_level: 5
+    refresh_minutes: 360
+
+  - id: ciso-advisor
+    name: CISO Advisor
+    url: https://www.cisoadvisor.com.br/feed/
+    type: rss
+    country: BR
+    language: pt
+    category: news
+    trust_level: 4
+
+  - id: boletimsec
+    name: BoletimSec
+    url: https://boletimsec.com/feed/
+    type: rss
+    country: BR
+    language: pt
+    category: news
+    trust_level: 3
+
+  - id: minuto-da-seguranca
+    name: Minuto da Segurança
+    url: https://minutodaseguranca.blog.br/feed/
+    type: rss
+    country: BR
+    language: pt
+    category: news
+    trust_level: 3
+
+  - id: tecmundo-seguranca
+    name: TecMundo - cibersegurança
+    url: https://www.estadao.com.br/arc/outboundfeeds/feeds/rss/sections/tecmundo/
+    type: rss
+    country: BR
+    language: pt
+    category: news
+    trust_level: 3
+    include_pattern: "/ciberseguranca/"
+    note: TecMundo has no working security feed; its general feed is filtered by section, so expect few items at a time.
+
+  # ---------------------------------------------------------------- China
+  - id: xianzhi
+    name: Xianzhi (Alibaba Cloud)
+    url: https://xz.aliyun.com/feed
+    type: atom
+    country: CN
+    language: zh
+    category: blog
+    trust_level: 3
+
+  - id: seebug-vulns
+    name: Seebug - new vulnerabilities
+    url: https://www.seebug.org/rss/new
+    type: rss
+    country: CN
+    language: zh
+    category: vuln-db
+    item_type: vulnerability
+    trust_level: 3
+    timeout_seconds: 45
+    note: Slow server, and entries carry no date.
+
+  - id: seebug-paper
+    name: Seebug Paper
+    url: https://paper.seebug.org/rss
+    type: rss
+    country: CN
+    language: zh
+    category: blog
+    trust_level: 3
+    timeout_seconds: 45
+
+  - id: anquanke
+    name: Anquanke
+    url: https://api.anquanke.com/data/v1/rss
+    type: rss
+    country: CN
+    language: zh
+    category: news
+    trust_level: 3
+    timezone: Asia/Shanghai
+
+  - id: 4hou
+    name: 4hou
+    url: https://www.4hou.com/feed
+    type: rss
+    country: CN
+    language: zh
+    category: news
+    trust_level: 3
+
+  - id: xlab-qianxin
+    name: Qi'anxin XLab
+    url: https://blog.xlab.qianxin.com/rss/
+    type: rss
+    country: CN
+    language: zh
+    category: threat-intel
+    trust_level: 3
+    timeout_seconds: 30
+    refresh_minutes: 360
+    note: Some posts are in English.
+
+  - id: secpulse
+    name: SecPulse
+    url: https://www.secpulse.com/feed
+    type: rss
+    country: CN
+    language: zh
+    category: news
+    trust_level: 2
+    enabled: false
+    note: The site's TLS certificate has expired.
+
+  - id: freebuf
+    name: FreeBuf
+    url: https://www.freebuf.com/feed
+    type: rss
+    country: CN
+    language: zh
+    category: news
+    trust_level: 3
+    enabled: false
+    note: The firewall answers 405 to automated clients, on the feed and on the HTML pages.
+
+  - id: cncert-vulnerabilities
+    name: CNCERT/CC - vulnerability notices
+    url: https://www.cert.org.cn/portal/yjtb/ldtb/A001001001index_1.htm
+    type: html
+    country: CN
+    language: zh
+    category: gov-cert
+    trust_level: 4
+    refresh_minutes: 360
+    timeout_seconds: 30
+    timezone: Asia/Shanghai
+    note: Read from a web page. The notices come from CNVD.
+    selectors:
+      item: ul.list li.item
+      title: .title
+      date: .time
+      date_format: "%Y-%m-%d"
+
+  - id: cncert-malware
+    name: CNCERT/CC - malware
+    url: https://www.cert.org.cn/portal/yjtb/eydmtb/A001001002index_1.htm
+    type: html
+    country: CN
+    language: zh
+    category: gov-cert
+    trust_level: 4
+    refresh_minutes: 360
+    timeout_seconds: 30
+    timezone: Asia/Shanghai
+    note: Read from a web page.
+    selectors:
+      item: ul.list li.item
+      title: .title
+      date: .time
+      date_format: "%Y-%m-%d"
+
+  - id: cncert-threats
+    name: CNCERT/CC - other threats
+    url: https://www.cert.org.cn/portal/yjtb/qtwxtb/A001001003index_1.htm
+    type: html
+    country: CN
+    language: zh
+    category: gov-cert
+    trust_level: 4
+    refresh_minutes: 360
+    timeout_seconds: 30
+    timezone: Asia/Shanghai
+    note: Read from a web page.
+    selectors:
+      item: ul.list li.item
+      title: .title
+      date: .time
+      date_format: "%Y-%m-%d"
+
+  - id: cnvd
+    name: CNVD
+    url: https://www.cnvd.org.cn/flaw/list
+    type: html
+    country: CN
+    language: zh
+    category: vuln-db
+    trust_level: 4
+    enabled: false
+    note: Behind a JavaScript anti-bot challenge (HTTP 521). Its main notices arrive through cncert-vulnerabilities.
+
+  - id: cnnvd
+    name: CNNVD
+    url: https://www.cnnvd.org.cn/home/childHome
+    type: html
+    country: CN
+    language: zh
+    category: vuln-db
+    trust_level: 4
+    enabled: false
+    note: Its interface only accepts requests signed by its own page, and downloads need an account. Partly covered by cncert-vulnerabilities.

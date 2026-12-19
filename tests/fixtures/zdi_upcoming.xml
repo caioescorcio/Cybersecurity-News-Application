@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+  <channel>
+    <atom:link href="https://www.zerodayinitiative.com/rss/upcoming/" rel="self" type="application/xml" />
+    <title><![CDATA[ZDI: Upcoming Advisories]]></title>
+    <link>http://www.zerodayinitiative.com/advisories/upcoming/</link>
+    <description><![CDATA[The following is a list of vulnerabilities discovered by Zero Day Initiative researchers
+                   that are yet to be publicly disclosed. The affected vendor has been contacted on the specified
+                   date and while they work on a patch for these vulnerabilities, TrendAI customers are
+                   protected from exploitation by IPS filters delivered ahead of public disclosure. Once the affected
+                   vendor patches the vulnerability, we publish an accompanying security advisory which
+                   describes the issue, including links to the vendor's fixes.
+        ]]></description>
+    <pubDate>Sat, 19 Dec 2026 08:19:36 -0600</pubDate>
+    <copyright>Trend Micro, all rights reserved</copyright>
+    <language>en</language>
+    
+    <item>
+      <title><![CDATA[ZDI-CAN-37220: FreeBSD]]></title>
+      <guid isPermaLink="false">ZDI-CAN-37220</guid>
+      <link>http://www.zerodayinitiative.com/advisories/upcoming/</link>
+      <description><![CDATA[A CVSS score 8.2 <a href="https://nvd.nist.gov/cvss.cfm?calculator&version=3.0&vector=AV:L/AC:L/PR:H/UI:N/S:C/C:H/I:H/A:H">AV:L/AC:L/PR:H/UI:N/S:C/C:H/I:H/A:H</a> severity vulnerability discovered by 'MICHAEL RANDRIANANTENAINA [https://elkamika.blogspot.com/]' was reported to the affected vendor on: 2026-12-18, 1 days ago. The vendor is given until 2027-04-17 to publish a fix or workaround. Once the vendor has created and tested a patch we will coordinate the release of a public advisory.]]></description>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 -0600</pubDate>
+    </item>
+<item>
+      <title><![CDATA[ZDI-CAN-37281: X.Org]]></title>
+      <guid isPermaLink="false">ZDI-CAN-37281</guid>
+      <link>http://www.zerodayinitiative.com/advisories/upcoming/</link>
+      <description><![CDATA[A CVSS score 7.0 <a href="https://nvd.nist.gov/cvss.cfm?calculator&version=3.0&vector=AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H">AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H</a> severity vulnerability discovered by 'Anonymous' was reported to the affected vendor on: 2026-12-18, 1 days ago. The vendor is given until 2027-04-17 to publish a fix or workaround. Once the vendor has created and tested a patch we will coordinate the release of a public advisory.]]></description>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 -0600</pubDate>
+    </item>
+<item>
+      <title><![CDATA[ZDI-CAN-37283: X.Org]]></title>
+      <guid isPermaLink="false">ZDI-CAN-37283</guid>
+      <link>http://www.zerodayinitiative.com/advisories/upcoming/</link>
+      <description><![CDATA[A CVSS score 7.0 <a href="https://nvd.nist.gov/cvss.cfm?calculator&version=3.0&vector=AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H">AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H</a> severity vulnerability discovered by 'Anonymous' was reported to the affected vendor on: 2026-12-18, 1 days ago. The vendor is given until 2027-04-17 to publish a fix or workaround. Once the vendor has created and tested a patch we will coordinate the release of a public advisory.]]></description>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 -0600</pubDate>
+    </item>
+    
+  </channel>
+</rss>

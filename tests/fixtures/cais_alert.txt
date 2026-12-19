@@ -1,0 +1,76 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA256
+
+CAIS-Alerta 25/11/2026: Vulnerabilidade crítica CVE-2026-90436 no Apache Axis
+
+Prezados(as),
+
+O CAIS alerta a comunidade de segurança cibernética para uma vulnerabilidade crítica no Apache Axis 1.x, que pode permitir a execução remota de código (RCE) sem necessidade de autenticação, a depender das classes Java presentes na aplicação, com exploração ativa confirmada e inclusão no catálogo CISA KEV.
+
+1. Produtos afetados;
+2. Identificadores CVE (http://cve.mitre.org/);
+3. Descrição das vulnerabilidades;
+4. Mitigação e correções disponíveis; e
+5. Mais Informações.
+
+1. Produtos afetados:
+
+- - Produto: Apache Axis 1.x (EOL). Versões afetadas: >= 1.0 até <= 1.4 (inclusive)
+- - Produto: Apache Axis 1.x (EOL). Versões afetadas: >= aac718c6035435d96b39d6aebb9c078a13af7cc8 até < 41f3b4e8d04e310ca81f86b92630ab2c11d608bd
+
+2. Identificadores CVE (http://cve.mitre.org/):
+
+* CVE-2026-90436
+
+3. Descrição da(s) vulnerabilidade(s):
+
+* A vulnerabilidade CVE-2026-90436 (CVSS v3.1: 9.8, severidade crítica segundo a CISA) afeta o Apache Axis 1.x e pode ser explorada remotamente sem autenticação, conforme as classes Java disponíveis no ambiente da aplicação.
+* A exploração bem-sucedida pode permitir a execução remota de código (RCE), comprometendo a confidencialidade, a integridade e a disponibilidade do sistema.
+* Há confirmação de exploração ativa em ambientes reais e a vulnerabilidade consta no catálogo Known Exploited Vulnerabilities (KEV) da CISA.
+
+4. Mitigação e correções disponíveis:
+
+* Recomenda-se que as instituições identifiquem se utilizam versões vulneráveis e apliquem imediatamente as correções fornecidas pelo desenvolvedor.
+
+5. Mais Informações:
+
+* Boletim do CTIR Gov (Alerta 106/2026):
+https://www.gov.br/gsi/pt-br/assuntos/ctir/alertas/2026/alerta-106-2026
+* Registro oficial da CVE:
+https://www.cve.org/CVERecord?id=CVE-2026-90436
+* Base Nacional de Vulnerabilidades (NIST NVD):
+https://nvd.nist.gov/vuln/detail/CVE-2026-90436
+* Catálogo CISA Known Exploited Vulnerabilities (KEV):
+https://www.cisa.gov/known-exploited-vulnerabilities-catalog
+
+O CAIS recomenda que os administradores mantenham seus sistemas e aplicativos sempre atualizados, de acordo com as últimas versões e correções oferecidas pelos fabricantes.
+
+Os alertas do CAIS também podem ser acompanhados pelas redes sociais da RNP.
+Siga-nos!!
+Twitter: @caisRNP
+Facebook: facebook.com/RedeNacionaldeEnsinoePesquisaRNP
+
+####################################################################
+#                CAIS - Inteligência em Cibersegurança             #
+#              Rede Nacional de Ensino e Pesquisa (RNP)            #
+#   cais@rnp.br         https://www.rnp.br/cais                    #
+# Chave PGP disponível https://plataforma.rnp.br/cais/cais-pgp.key #
+####################################################################
+
+-----BEGIN PGP SIGNATURE-----
+
+iQJPBAEBCAA5FiEE6KGwyf4DXAeZsMz64zp1B1sIAwoFAmsG57obFIAAAAAABAAO
+bWFudTIsMi41KzEuMTIsMiwxAAoJEOM6dQdbCAMKQv4P/AqF/hFA2PH6ap7I3ImU
+syEwURPABw2+kNYhrRQVugQx0FQavncUz5GeCv6sN1Gyd1IDVtwh83ch1TinL/4V
+Spa/U1iDr6/4pf5/bFG6D1LKeNYSbNZ1af5nMgcHmq3U8UStGzqDRo6dm1j5Z03K
+Nj4G17NixXG6YrUBUnvBNOEiRZ1bhg2U0mQ+JKy9yTIdnqKTIvh/p1onqh+F0QVO
+BOl1JRri3fzVxtM5VX6hbK97ALGKH3dqXdYourPW98ZTb5Cpcd9lgLqx1AIxAdqF
+sFrcxts6sQn1G2bcvd1zC3IxLvI0xiXsa7F+S1j144bnDA14IZKohkrvvtE+b2mU
+Mv0pkaPXJd/hYBQUCRfx2D2gUA/52e21XPXKMlVq6pBqxH/jwlDCnf4+IFt8SwkX
+DX/cczgvE1tWnno7DIrEXbcUAUCqHPAKTxGK/26rTpCWhshox4qagksPpQNVAXSz
+ch5Ej/6Qo4ZeEvoYf91X6G8Pxvuwgknye6FhEAfvwK7eDsz0YpE7IOpMpFLTj4vc
+7Zu0BgxJC85BY9p4AkClnbZ8+qJDfqUFzYwMTyfyqMS190WpzXkl4IAokvKZ6gEn
+5PlPEEPdU+Bc/C9BbDRM9MVDrF9AePSns8G7m7lU81aUvJc5eM9rNqWWmmWw+g8u
+G2kPl50NNqhU1HYPjXp3se3H
+=8YrV
+-----END PGP SIGNATURE-----

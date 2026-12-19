@@ -1,0 +1,82 @@
+# Security jargon that the translation models get wrong.
+#
+# Each section maps a regular expression to its replacement.
+#
+# fr, de, zh   applied to the original text, before translating. The replacement
+#              may be a clearer synonym in the same language, or the English term.
+# english      corrections applied to the translated text.
+#
+# Put your own in a glossary.yaml next to your personal sources.yaml. Only list
+# what you add or change. Stored items are then translated again.
+
+fr:
+  'failles?': 'vulnérabilité'
+  'failles? critiques?': 'vulnérabilité critique'
+  "tentatives? d['’]exploitation": "tentatives d'attaque"
+  "l['’]Anssi": "l'ANSSI"
+  'rançongiciels?': 'ransomware'
+  'hameçonnage': 'phishing'
+  'porte dérobée': 'backdoor'
+  'portes dérobées': 'backdoors'
+
+de:
+  '\[mittel\]': '[medium]'
+  '\[hoch\]': '[high]'
+  '\[niedrig\]': '[low]'
+  '\[kritisch\]': '[critical]'
+  '\[NEU\]': '[NEW]'
+  'Sicherheitslücken?': 'Schwachstelle'
+  'Lücken': 'Schwachstellen'
+  'Hintertür': 'Backdoor'
+
+zh:
+  '未授权访问': 'unauthorized access'
+  '远程代码执行漏洞': 'remote code execution vulnerability'
+  '远程代码执行': 'remote code execution'
+  '代码执行漏洞': 'code execution vulnerability'
+  '命令执行漏洞': 'command execution vulnerability'
+  '命令注入漏洞': 'command injection vulnerability'
+  '权限提升漏洞': 'privilege escalation vulnerability'
+  '提权漏洞': 'privilege escalation vulnerability'
+  '本地提权': 'local privilege escalation'
+  '权限提升': 'privilege escalation'
+  '路径遍历漏洞': 'path traversal vulnerability'
+  '目录遍历漏洞': 'directory traversal vulnerability'
+  '文件读取漏洞': 'file read vulnerability'
+  '文件写入漏洞': 'file write vulnerability'
+  '文件上传漏洞': 'file upload vulnerability'
+  '文件包含漏洞': 'file inclusion vulnerability'
+  '信息泄露漏洞': 'information disclosure vulnerability'
+  '身份认证绕过漏洞': 'authentication bypass vulnerability'
+  '认证绕过漏洞': 'authentication bypass vulnerability'
+  '缓冲区溢出漏洞': 'buffer overflow vulnerability'
+  '注入漏洞': 'injection vulnerability'
+  '解析漏洞': 'parsing vulnerability'
+  '反序列化': 'deserialization'
+  '请求走私': 'request smuggling'
+  '越权': 'privilege abuse'
+  '零日漏洞|0day漏洞|0day': 'zero-day vulnerability'
+  '漏洞': 'vulnerability'
+  '固件': 'firmware'
+  '勒索软件': 'ransomware'
+  '僵尸网络': 'botnet'
+  '后门': 'backdoor'
+  '木马': 'trojan'
+  '恶意软件': 'malware'
+  '供应链': 'supply chain'
+  '大语言模型|大模型': 'large language model'
+  '智能体': 'AI agent'
+  '开源': 'open source'
+  '白帽': 'white hat'
+  '逆向': 'reverse engineering'
+  '攻防': 'attack and defense'
+
+english:
+  'loopholes': 'vulnerabilities'
+  'loophole': 'vulnerability'
+  'increased privileges': 'privilege escalation'
+  'increase (?:of|in) privileges': 'privilege escalation'
+  'elevation of privileges?': 'privilege escalation'
+  'wooden horses?': 'trojan'
+  'zombie networks?': 'botnet'
+  'open[- ]source code software': 'open-source software'

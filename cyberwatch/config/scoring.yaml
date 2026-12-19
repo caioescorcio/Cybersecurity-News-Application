@@ -1,0 +1,85 @@
+# Criticality scoring.
+#
+# To tune it, create a scoring.yaml in your config folder with only the values
+# you want to change. Scores are recomputed at the next refresh.
+#
+# How a score is built:
+#   impact       = the larger of "severity" and "type", plus a share of the smaller
+#   + exploitation, EPSS, public exploit, official alert, trust, corroboration, watchlist
+#   - an age penalty, proportional to everything above
+# and the result is limited to 0-100.
+
+levels:            # minimum score of each level; anything below "low" is "info"
+  critical: 75
+  high: 45
+  medium: 30
+  low: 15
+
+# An item can mention CVEs without being about them, for example as background.
+# Everything those CVEs contribute is multiplied by this.
+mentioned_share: 0.4
+
+severity:
+  points_per_cvss: 3.5     # CVSS 10 gives 35
+  critical_bonus: 10       # added from CVSS 9.0
+  secondary_share: 0.25    # share of the smaller of severity and type that counts
+  # CVSS assumed when a source states a level instead of a number.
+  assumed_cvss: {critical: 9.3, high: 7.8, medium: 5.5, low: 3.0}
+
+type:
+  exploited: 35
+  ransomware: 32
+  incident: 28
+  data-breach: 26
+  exploit: 26
+  apt: 26
+  malware: 20
+  phishing: 14
+  vulnerability: 10
+  advisory: 10
+  policy: 5
+  news: 2
+
+# Added to ransomware, incident and data-breach items that hit these sectors.
+critical_sector:
+  points: 12
+  sectors: [health, energy, government, water, telecom, transport, finance]
+
+exploitation:              # only the strongest one applies
+  kev: 25                  # in CISA's Known Exploited Vulnerabilities catalog
+  ssvc_active: 22          # CISA assessed exploitation as "active"
+  wording: 15              # the text says so ("actively exploited", "aktiv ausgenutzt"...)
+  ransomware_bonus: 5      # KEV entry known to be used by ransomware
+
+epss:                      # the highest threshold reached applies
+  - {above: 0.9, points: 12}
+  - {above: 0.5, points: 8}
+  - {above: 0.1, points: 4}
+
+public_exploit:            # only the strongest one applies
+  metasploit: 10
+  exploitdb: 8
+  nvd_reference: 8         # NVD lists a reference tagged "Exploit"
+  ssvc_poc: 6
+  wording: 5
+  github: 4                # repositories mentioning the CVE; often not real exploits
+
+official_alert: 8          # a gov CERT used its highest publication type
+trust_per_level: 1         # multiplied by trust_level (1-5)
+
+corroboration:             # independent sites reporting it, vulnerability databases excluded
+  points_per_doubling: 5
+  max: 15
+
+watchlist: 12
+
+recency:
+  grace_days: 2            # no penalty until then
+  half_life_days: 10       # afterwards the score halves every so many days...
+  floor: 0.35              # ...but never below this share of its value
+
+clustering:
+  title_similarity: 72     # 0-100, rapidfuzz token set ratio
+  title_window_hours: 72
+  cve_window_days: 30
+  max_cves: 5              # items about more CVEs than this are roundups, never merged by CVE
